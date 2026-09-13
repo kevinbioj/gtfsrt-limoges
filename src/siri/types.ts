@@ -15,7 +15,7 @@ export type LinesDiscoveryResponse = {
 		Answer: {
 			ResponseTimestamp: string;
 			Status: boolean;
-			AnnotatedLineRef?: AnnotatedLineRef[];
+			AnnotatedLineRef?: AnnotatedLineRef | AnnotatedLineRef[];
 		};
 	};
 };

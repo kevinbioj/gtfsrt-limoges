@@ -10,7 +10,8 @@ export async function fetchMonitoredLines(siriEndpoint: string, requestorRef: st
 
 	try {
 		const annotatedLines = payload.Envelope.Body.LinesDiscoveryResponse.Answer.AnnotatedLineRef ?? [];
-		return annotatedLines
+		return [annotatedLines]
+			.flat()
 			.filter((annotatedLine) => annotatedLine.Monitored)
 			.map((annotatedLine) => annotatedLine.LineRef);
 	} catch (e) {
